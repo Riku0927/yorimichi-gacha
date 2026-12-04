@@ -1,0 +1,504 @@
+:root {
+    --color-bg: #0a0e0d;
+    --color-primary: #1a4d2e;
+    --color-primary-light: #266a3c;
+    --color-gold: #d4af37;
+    --color-gold-light: #f4d03f;
+    --color-text: #e8e8e8;
+    --color-text-dark: #a0a0a0;
+    
+    /* レアリティカラー */
+    --color-ssr: #ff4757;
+    --color-sr: #ffa502;
+    --color-r: #5f27cd;
+    --color-n2: #48dbfb;
+    --color-n: #95afc0;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Noto Sans JP', sans-serif;
+    background: linear-gradient(135deg, var(--color-bg) 0%, var(--color-primary) 100%);
+    color: var(--color-text);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+.container {
+    width: 100%;
+    max-width: 1200px;
+    padding: 2rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2rem;
+}
+
+header {
+    text-align: center;
+    margin-bottom: 1rem;
+}
+
+.title {
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    background: linear-gradient(135deg, var(--color-gold) 0%, var(--color-gold-light) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    text-shadow: 0 0 30px rgba(212, 175, 55, 0.3);
+    margin-bottom: 0.5rem;
+}
+
+.subtitle {
+    font-size: clamp(0.9rem, 2vw, 1.1rem);
+    color: var(--color-text-dark);
+    letter-spacing: 0.05em;
+}
+
+.gacha-area {
+    width: 100%;
+    max-width: 600px;
+    min-height: 500px;
+    background: rgba(26, 77, 46, 0.3);
+    border: 2px solid var(--color-gold);
+    border-radius: 20px;
+    padding: 3rem 2rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    box-shadow: 0 10px 50px rgba(0, 0, 0, 0.5), inset 0 0 50px rgba(212, 175, 55, 0.1);
+}
+
+.state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2rem;
+    width: 100%;
+}
+
+.state.hidden {
+    display: none;
+}
+
+.price-display {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+}
+
+.price-label {
+    font-size: 1.2rem;
+    color: var(--color-text-dark);
+}
+
+.price-value {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: var(--color-gold);
+    text-shadow: 0 0 20px rgba(212, 175, 55, 0.5);
+}
+
+.draw-button {
+    font-size: 1.5rem;
+    font-weight: 700;
+    padding: 1.2rem 3rem;
+    background: linear-gradient(135deg, var(--color-gold) 0%, var(--color-gold-light) 100%);
+    color: var(--color-primary);
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 5px 20px rgba(212, 175, 55, 0.4);
+    letter-spacing: 0.05em;
+}
+
+.draw-button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 30px rgba(212, 175, 55, 0.6);
+}
+
+.draw-button:active {
+    transform: translateY(-1px);
+}
+
+.capsule-container {
+    width: 200px;
+    height: 300px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    animation: capsule-shake 0.5s infinite;
+}
+
+@keyframes capsule-shake {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    25% { transform: translateY(-10px) rotate(-5deg); }
+    75% { transform: translateY(-10px) rotate(5deg); }
+}
+
+.capsule {
+    width: 150px;
+    height: 200px;
+    position: relative;
+}
+
+.capsule-top {
+    width: 150px;
+    height: 100px;
+    background: linear-gradient(135deg, #fff 0%, #e0e0e0 100%);
+    border-radius: 75px 75px 0 0;
+    position: absolute;
+    top: 0;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+}
+
+.capsule-bottom {
+    width: 150px;
+    height: 100px;
+    background: linear-gradient(135deg, #ff6b6b 0%, #ee5a6f 100%);
+    border-radius: 0 0 75px 75px;
+    position: absolute;
+    bottom: 0;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+    animation: capsule-color-change 2s infinite;
+}
+
+@keyframes capsule-color-change {
+    0% { background: linear-gradient(135deg, #ff6b6b 0%, #ee5a6f 100%); }
+    25% { background: linear-gradient(135deg, #ffa502 0%, #ff7f00 100%); }
+    50% { background: linear-gradient(135deg, #5f27cd 0%, #341f97 100%); }
+    75% { background: linear-gradient(135deg, #48dbfb 0%, #0abde3 100%); }
+    100% { background: linear-gradient(135deg, #ff6b6b 0%, #ee5a6f 100%); }
+}
+
+.capsule-shine {
+    width: 50px;
+    height: 80px;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.5), transparent);
+    position: absolute;
+    top: 20px;
+    left: -50px;
+    animation: shine 1.5s infinite;
+}
+
+@keyframes shine {
+    0% { left: -50px; }
+    100% { left: 150px; }
+}
+
+.skip-button {
+    font-size: 0.9rem;
+    padding: 0.6rem 1.5rem;
+    background: rgba(255, 255, 255, 0.1);
+    color: var(--color-text);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 25px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.skip-button:hover {
+    background: rgba(255, 255, 255, 0.2);
+    border-color: rgba(255, 255, 255, 0.5);
+}
+
+.result-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2rem;
+    position: relative;
+}
+
+.rarity-badge {
+    font-size: 3rem;
+    font-weight: 700;
+    padding: 1rem 2rem;
+    border-radius: 15px;
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    animation: badge-appear 0.5s ease;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+}
+
+@keyframes badge-appear {
+    0% {
+        opacity: 0;
+        transform: scale(0.5) rotateY(90deg);
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1) rotateY(0);
+    }
+}
+
+.rarity-badge.ssr {
+    background: linear-gradient(135deg, var(--color-ssr) 0%, #c40233 100%);
+    color: white;
+    animation: badge-appear 0.5s ease, ssr-glow 1s infinite alternate;
+}
+
+@keyframes ssr-glow {
+    0% { box-shadow: 0 10px 40px rgba(255, 71, 87, 0.5), 0 0 60px rgba(255, 71, 87, 0.8); }
+    100% { box-shadow: 0 10px 40px rgba(255, 71, 87, 0.8), 0 0 80px rgba(255, 71, 87, 1); }
+}
+
+.rarity-badge.sr {
+    background: linear-gradient(135deg, var(--color-sr) 0%, #ff7f00 100%);
+    color: white;
+}
+
+.rarity-badge.r {
+    background: linear-gradient(135deg, var(--color-r) 0%, #341f97 100%);
+    color: white;
+}
+
+.rarity-badge.n2 {
+    background: linear-gradient(135deg, var(--color-n2) 0%, #0abde3 100%);
+    color: white;
+}
+
+.rarity-badge.n {
+    background: linear-gradient(135deg, var(--color-n) 0%, #718093 100%);
+    color: white;
+}
+
+.amount-display {
+    text-align: center;
+}
+
+.amount-value {
+    font-size: 4rem;
+    font-weight: 700;
+    color: var(--color-gold);
+    text-shadow: 0 0 30px rgba(212, 175, 55, 0.6);
+    animation: amount-appear 0.5s ease 0.3s backwards;
+}
+
+@keyframes amount-appear {
+    0% {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.particles {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+.particle {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    animation: particle-rise 2s ease-out forwards;
+}
+
+@keyframes particle-rise {
+    0% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+    100% {
+        opacity: 0;
+        transform: translateY(-200px) scale(0);
+    }
+}
+
+footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    max-width: 600px;
+    gap: 1rem;
+}
+
+.mute-button {
+    font-size: 1.5rem;
+    width: 50px;
+    height: 50px;
+    background: rgba(255, 255, 255, 0.1);
+    color: var(--color-text);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 50%;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.mute-button:hover {
+    background: rgba(255, 255, 255, 0.2);
+    border-color: rgba(255, 255, 255, 0.5);
+}
+
+.mute-button.muted .mute-icon::after {
+    content: '🔇';
+}
+
+.rarity-info {
+    flex: 1;
+    text-align: right;
+}
+
+.rarity-info details {
+    display: inline-block;
+}
+
+.rarity-info summary {
+    cursor: pointer;
+    font-size: 0.9rem;
+    color: var(--color-text-dark);
+    user-select: none;
+    list-style: none;
+}
+
+.rarity-info summary::-webkit-details-marker {
+    display: none;
+}
+
+.rarity-info summary::before {
+    content: '▶ ';
+}
+
+.rarity-info details[open] summary::before {
+    content: '▼ ';
+}
+
+.rarity-info ul {
+    list-style: none;
+    margin-top: 0.5rem;
+    padding: 1rem;
+    background: rgba(0, 0, 0, 0.5);
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.rarity-info li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.3rem 0;
+    font-size: 0.9rem;
+}
+
+.rarity-label {
+    display: inline-block;
+    padding: 0.2rem 0.6rem;
+    border-radius: 5px;
+    font-weight: 700;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+}
+
+.rarity-label.ssr {
+    background: var(--color-ssr);
+    color: white;
+}
+
+.rarity-label.sr {
+    background: var(--color-sr);
+    color: white;
+}
+
+.rarity-label.r {
+    background: var(--color-r);
+    color: white;
+}
+
+.rarity-label.n2 {
+    background: var(--color-n2);
+    color: white;
+}
+
+.rarity-label.n {
+    background: var(--color-n);
+    color: white;
+}
+
+@media (max-width: 768px) {
+    .container {
+        padding: 1rem;
+    }
+
+    .gacha-area {
+        min-height: 400px;
+        padding: 2rem 1rem;
+    }
+
+    .price-value {
+        font-size: 2rem;
+    }
+
+    .draw-button {
+        font-size: 1.2rem;
+        padding: 1rem 2rem;
+    }
+
+    .capsule-container {
+        width: 150px;
+        height: 250px;
+    }
+
+    .capsule {
+        width: 120px;
+        height: 160px;
+    }
+
+    .capsule-top,
+    .capsule-bottom {
+        width: 120px;
+        height: 80px;
+    }
+
+    .capsule-top {
+        border-radius: 60px 60px 0 0;
+    }
+
+    .capsule-bottom {
+        border-radius: 0 0 60px 60px;
+    }
+
+    .rarity-badge {
+        font-size: 2rem;
+        padding: 0.8rem 1.5rem;
+    }
+
+    .amount-value {
+        font-size: 2.5rem;
+    }
+
+    footer {
+        flex-direction: column;
+    }
+
+    .rarity-info {
+        text-align: center;
+    }
+}
