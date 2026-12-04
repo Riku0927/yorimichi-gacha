@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>YORIMICHI GACHA</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1 class="title">YORIMICHI GACHA</h1>
+            <p class="subtitle">ポーカールーム YORIMICHI</p>
+        </header>
+
+        <main class="gacha-area">
+            <!-- 初期状態 -->
+            <div id="initial-state" class="state">
+                <div class="price-display">
+                    <span class="price-label">1回</span>
+                    <span class="price-value">1,000 Y$</span>
+                </div>
+                <button id="draw-button" class="draw-button">ガチャを引く</button>
+            </div>
+
+            <!-- ガチャ演出中 -->
+            <div id="animation-state" class="state hidden">
+                <div class="capsule-container">
+                    <div class="capsule">
+                        <div class="capsule-top"></div>
+                        <div class="capsule-bottom"></div>
+                        <div class="capsule-shine"></div>
+                    </div>
+                </div>
+                <button id="skip-button" class="skip-button">スキップ</button>
+            </div>
+
+            <!-- 結果表示 -->
+            <div id="result-state" class="state hidden">
+                <div class="result-container">
+                    <div class="rarity-badge"></div>
+                    <div class="amount-display">
+                        <span class="amount-value"></span>
+                    </div>
+                    <div class="particles"></div>
+                </div>
+                <button id="draw-again-button" class="draw-button">もう一度引く</button>
+            </div>
+        </main>
+
+        <footer>
+            <button id="mute-button" class="mute-button" aria-label="サウンド切り替え">
+                <span class="mute-icon">🔊</span>
+            </button>
+            <div class="rarity-info">
+                <details>
+                    <summary>レアリティ一覧</summary>
+                    <ul>
+                        <li><span class="rarity-label ssr">SSR</span> 10,000 Y$</li>
+                        <li><span class="rarity-label sr">SR</span> 5,000 Y$</li>
+                        <li><span class="rarity-label r">R</span> 2,500 Y$</li>
+                        <li><span class="rarity-label n2">N2</span> 1,000 Y$</li>
+                        <li><span class="rarity-label n">N</span> 500 Y$</li>
+                    </ul>
+                </details>
+            </div>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
