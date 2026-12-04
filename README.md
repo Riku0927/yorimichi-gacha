@@ -1,0 +1,2 @@
+# yorimichi-gacha
+YORIMICHI ガチャ
