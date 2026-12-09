@@ -1,18 +1,32 @@
+/*
+ * YORIMICHI GACHA
+ * ロゴ（YORIMICHI poker chip logo）から抽出した配色:
+ *   チップ黒   #383434
+ *   ロゴ白     #f8f8f8
+ *   ハート赤   #e43810  (ロゴの♥♦)
+ * 書体: ロゴタイプに合わせたローマン体（Cinzel）+ 和文はゴシック
+ */
 :root {
-    --color-bg: #0a0e0d;
-    --color-primary: #1a4d2e;
-    --color-primary-light: #266a3c;
-    --color-gold: #d4af37;
-    --color-gold-light: #f4d03f;
-    --color-text: #e8e8e8;
-    --color-text-dark: #a0a0a0;
-    
-    /* レアリティカラー */
-    --color-ssr: #ff4757;
-    --color-sr: #ffa502;
-    --color-r: #5f27cd;
-    --color-n2: #48dbfb;
-    --color-n: #95afc0;
+    --color-bg: #121010;
+    --color-bg-2: #1c1919;
+    --color-chip: #383434;
+    --color-chip-light: #4a4545;
+    --color-white: #f8f8f8;
+    --color-red: #e43810;
+    --color-red-dark: #b32a0a;
+    --color-text: #f8f8f8;
+    --color-text-dark: #a39e9e;
+    --color-line: rgba(248, 248, 248, 0.16);
+
+    --font-display: 'Cinzel', 'Trajan Pro', 'Times New Roman', 'Hiragino Mincho ProN', 'Yu Mincho', serif;
+    --font-body: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Noto Sans JP', sans-serif;
+
+    /* レアリティカラー（ロゴの黒・白・赤の3色から展開） */
+    --color-ssr: #e43810;
+    --color-sr: #f8f8f8;
+    --color-r: #cfcaca;
+    --color-n2: #8f8a8a;
+    --color-n: #4a4545;
 }
 
 * {
@@ -21,70 +35,115 @@
     box-sizing: border-box;
 }
 
+html {
+    -webkit-text-size-adjust: 100%;
+}
+
 body {
-    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Noto Sans JP', sans-serif;
-    background: linear-gradient(135deg, var(--color-bg) 0%, var(--color-primary) 100%);
+    font-family: var(--font-body);
+    background:
+        radial-gradient(ellipse at 50% 30%, #2c2828 0%, rgba(44, 40, 40, 0) 60%),
+        var(--color-bg);
     color: var(--color-text);
     min-height: 100vh;
+    min-height: 100dvh;
     display: flex;
     justify-content: center;
     align-items: center;
-    overflow: hidden;
+    overflow-x: hidden;
+}
+
+button {
+    font-family: inherit;
 }
 
 .container {
     width: 100%;
-    max-width: 1200px;
-    padding: 2rem;
+    max-width: 960px;
+    padding: 1.4rem 2rem 1.2rem;
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 2rem;
+    gap: 1.1rem;
 }
 
+/* ---------- ヘッダー ---------- */
 header {
     text-align: center;
-    margin-bottom: 1rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
 }
 
-.title {
-    font-size: clamp(2rem, 5vw, 3.5rem);
-    font-weight: 700;
-    letter-spacing: 0.1em;
-    background: linear-gradient(135deg, var(--color-gold) 0%, var(--color-gold-light) 100%);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-    text-shadow: 0 0 30px rgba(212, 175, 55, 0.3);
-    margin-bottom: 0.5rem;
+.logo-title {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.45rem;
+    font-weight: 500;
 }
 
-.subtitle {
-    font-size: clamp(0.9rem, 2vw, 1.1rem);
+.logo-type {
+    display: block;
+    height: clamp(40px, 6.5vw, 62px);
+    width: auto;
+}
+
+.logo-sub {
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: clamp(0.75rem, 1.6vw, 0.95rem);
+    letter-spacing: 0.42em;
+    padding-left: 0.42em;
     color: var(--color-text-dark);
-    letter-spacing: 0.05em;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.9em;
 }
 
+.logo-sub i {
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    background: var(--color-red);
+    transform: rotate(45deg);
+}
+
+.suits {
+    display: flex;
+    gap: 1.2rem;
+    font-size: 0.95rem;
+    color: var(--color-text-dark);
+    opacity: 0.9;
+}
+
+.suits .red {
+    color: var(--color-red);
+}
+
+/* ---------- メインパネル ---------- */
 .gacha-area {
     width: 100%;
-    max-width: 600px;
-    min-height: 500px;
-    background: rgba(26, 77, 46, 0.3);
-    border: 2px solid var(--color-gold);
-    border-radius: 20px;
-    padding: 3rem 2rem;
+    max-width: 760px;
+    min-height: 520px;
+    background: linear-gradient(180deg, rgba(56, 52, 52, 0.55) 0%, rgba(28, 25, 25, 0.75) 100%);
+    border: 1px solid var(--color-line);
+    border-top: 3px solid var(--color-red);
+    border-radius: 6px;
+    padding: 1.8rem 2rem 2rem;
     display: flex;
     justify-content: center;
     align-items: center;
     position: relative;
-    box-shadow: 0 10px 50px rgba(0, 0, 0, 0.5), inset 0 0 50px rgba(212, 175, 55, 0.1);
+    box-shadow: 0 18px 50px rgba(0, 0, 0, 0.55);
 }
 
 .state {
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 2rem;
+    gap: 1.3rem;
     width: 100%;
 }
 
@@ -92,189 +151,300 @@ header {
     display: none;
 }
 
-.price-display {
+/* ---------- チップ（ロゴのシンボル） ---------- */
+.chip {
+    width: 190px;
+    height: 190px;
+    perspective: 900px;
+}
+
+.chip-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transform-style: preserve-3d;
+}
+
+.chip-face {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    filter: drop-shadow(0 10px 22px rgba(0, 0, 0, 0.6));
+}
+
+.chip-back {
+    transform: rotateY(180deg);
+}
+
+.chip-idle .chip-inner {
+    animation: chip-float 4s ease-in-out infinite;
+}
+
+@keyframes chip-float {
+    0%, 100% { transform: translateY(0) rotateY(-8deg); }
+    50% { transform: translateY(-8px) rotateY(8deg); }
+}
+
+/* ---------- 回数選択 ---------- */
+.count-select {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.8rem;
+    width: 100%;
+    max-width: 560px;
+}
+
+.count-option {
+    background: rgba(18, 16, 16, 0.6);
+    border: 1px solid var(--color-line);
+    border-radius: 6px;
+    color: var(--color-text);
+    padding: 0.8rem 0.5rem 0.7rem;
+    cursor: pointer;
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 0.5rem;
-    margin-bottom: 1rem;
+    gap: 0.2rem;
+    min-height: 76px;
+    transition: border-color 0.2s ease, background 0.2s ease, transform 0.2s ease;
+    -webkit-tap-highlight-color: transparent;
 }
 
-.price-label {
-    font-size: 1.2rem;
+.count-option:hover {
+    border-color: rgba(248, 248, 248, 0.5);
+}
+
+.count-num {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 2rem;
+    line-height: 1;
+    letter-spacing: 0.02em;
+}
+
+.count-num small {
+    font-family: var(--font-body);
+    font-size: 0.9rem;
+    font-weight: 700;
+    margin-left: 0.15em;
+}
+
+.count-price {
+    font-family: var(--font-display);
+    font-size: 0.85rem;
     color: var(--color-text-dark);
+    letter-spacing: 0.04em;
 }
 
-.price-value {
-    font-size: 2.5rem;
-    font-weight: 700;
-    color: var(--color-gold);
-    text-shadow: 0 0 20px rgba(212, 175, 55, 0.5);
-}
-
-.draw-button {
-    font-size: 1.5rem;
-    font-weight: 700;
-    padding: 1.2rem 3rem;
-    background: linear-gradient(135deg, var(--color-gold) 0%, var(--color-gold-light) 100%);
-    color: var(--color-primary);
-    border: none;
-    border-radius: 50px;
-    cursor: pointer;
-    transition: all 0.3s ease;
-    box-shadow: 0 5px 20px rgba(212, 175, 55, 0.4);
-    letter-spacing: 0.05em;
-}
-
-.draw-button:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 8px 30px rgba(212, 175, 55, 0.6);
-}
-
-.draw-button:active {
+.count-option[aria-checked="true"] {
+    background: var(--color-white);
+    border-color: var(--color-white);
+    color: #1a1717;
+    box-shadow: 0 0 0 3px rgba(228, 56, 16, 0.85);
     transform: translateY(-1px);
 }
 
-.capsule-container {
-    width: 200px;
-    height: 300px;
+.count-option[aria-checked="true"] .count-price {
+    color: var(--color-red-dark);
+    font-weight: 700;
+}
+
+/* ---------- 価格・ボタン ---------- */
+.price-display {
     display: flex;
+    align-items: baseline;
     justify-content: center;
-    align-items: center;
-    animation: capsule-shake 0.5s infinite;
+    gap: 1rem;
 }
 
-@keyframes capsule-shake {
-    0%, 100% { transform: translateY(0) rotate(0deg); }
-    25% { transform: translateY(-10px) rotate(-5deg); }
-    75% { transform: translateY(-10px) rotate(5deg); }
+.price-label {
+    font-size: 0.95rem;
+    color: var(--color-text-dark);
+    letter-spacing: 0.1em;
 }
 
-.capsule {
-    width: 150px;
-    height: 200px;
+.price-value {
+    font-family: var(--font-display);
+    font-size: 2.4rem;
+    font-weight: 700;
+    color: var(--color-white);
+    letter-spacing: 0.02em;
+}
+
+.draw-button {
+    font-size: 1.3rem;
+    font-weight: 700;
+    padding: 1rem 3.2rem;
+    min-height: 60px;
+    background: linear-gradient(180deg, #f0481f 0%, var(--color-red) 55%, var(--color-red-dark) 100%);
+    color: var(--color-white);
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    border-radius: 4px;
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+    box-shadow: 0 6px 22px rgba(228, 56, 16, 0.4);
+    letter-spacing: 0.12em;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.draw-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 30px rgba(228, 56, 16, 0.6);
+    filter: brightness(1.06);
+}
+
+.draw-button:active {
+    transform: translateY(0);
+}
+
+/* ---------- 演出 ---------- */
+.chip-spin {
+    width: 230px;
+    height: 230px;
+    --glow: rgba(248, 248, 248, 0.35);
+}
+
+.chip-spin .chip-inner {
+    animation: chip-spin 0.9s linear infinite, chip-bob 1.6s ease-in-out infinite;
+}
+
+
+.chip-spin {
     position: relative;
 }
 
-.capsule-top {
-    width: 150px;
-    height: 100px;
-    background: linear-gradient(135deg, #fff 0%, #e0e0e0 100%);
-    border-radius: 75px 75px 0 0;
+.chip-spin::after {
+    content: '';
     position: absolute;
-    top: 0;
-    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+    inset: -14%;
+    border-radius: 50%;
+    background: radial-gradient(circle, var(--glow) 0%, rgba(0, 0, 0, 0) 66%);
+    z-index: -1;
+    animation: glow-pulse 0.9s ease-in-out infinite alternate;
 }
 
-.capsule-bottom {
-    width: 150px;
-    height: 100px;
-    background: linear-gradient(135deg, #ff6b6b 0%, #ee5a6f 100%);
-    border-radius: 0 0 75px 75px;
-    position: absolute;
-    bottom: 0;
-    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
-    animation: capsule-color-change 2s infinite;
+.chip-spin.tier-ssr { --glow: rgba(228, 56, 16, 0.85); }
+.chip-spin.tier-sr  { --glow: rgba(248, 248, 248, 0.75); }
+.chip-spin.tier-r   { --glow: rgba(207, 202, 202, 0.55); }
+.chip-spin.tier-n2  { --glow: rgba(143, 138, 138, 0.5); }
+.chip-spin.tier-n   { --glow: rgba(110, 104, 104, 0.45); }
+
+@keyframes chip-spin {
+    from { transform: rotateY(0deg); }
+    to { transform: rotateY(360deg); }
 }
 
-@keyframes capsule-color-change {
-    0% { background: linear-gradient(135deg, #ff6b6b 0%, #ee5a6f 100%); }
-    25% { background: linear-gradient(135deg, #ffa502 0%, #ff7f00 100%); }
-    50% { background: linear-gradient(135deg, #5f27cd 0%, #341f97 100%); }
-    75% { background: linear-gradient(135deg, #48dbfb 0%, #0abde3 100%); }
-    100% { background: linear-gradient(135deg, #ff6b6b 0%, #ee5a6f 100%); }
+@keyframes chip-bob {
+    0%, 100% { margin-top: 0; }
+    50% { margin-top: -12px; }
 }
 
-.capsule-shine {
-    width: 50px;
-    height: 80px;
-    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.5), transparent);
-    position: absolute;
-    top: 20px;
-    left: -50px;
-    animation: shine 1.5s infinite;
+@keyframes glow-pulse {
+    from { opacity: 0.55; transform: scale(0.92); }
+    to { opacity: 1; transform: scale(1.08); }
 }
 
-@keyframes shine {
-    0% { left: -50px; }
-    100% { left: 150px; }
+.anim-label {
+    font-family: var(--font-display);
+    letter-spacing: 0.3em;
+    padding-left: 0.3em;
+    color: var(--color-text-dark);
+    font-size: 1rem;
+    min-height: 1.4em;
 }
 
 .skip-button {
     font-size: 0.9rem;
-    padding: 0.6rem 1.5rem;
-    background: rgba(255, 255, 255, 0.1);
+    padding: 0.7rem 1.8rem;
+    min-height: 44px;
+    background: transparent;
     color: var(--color-text);
-    border: 1px solid rgba(255, 255, 255, 0.3);
-    border-radius: 25px;
+    border: 1px solid var(--color-line);
+    border-radius: 4px;
     cursor: pointer;
-    transition: all 0.3s ease;
+    transition: all 0.2s ease;
+    letter-spacing: 0.1em;
 }
 
 .skip-button:hover {
-    background: rgba(255, 255, 255, 0.2);
-    border-color: rgba(255, 255, 255, 0.5);
+    background: rgba(248, 248, 248, 0.1);
+    border-color: rgba(248, 248, 248, 0.5);
 }
 
+/* ---------- 結果（1回） ---------- */
 .result-container {
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 2rem;
+    gap: 1.6rem;
     position: relative;
+    padding: 1rem 0 0.5rem;
+}
+
+.rarity-badge,
+.rarity-badge-sm {
+    font-family: var(--font-display);
+    font-weight: 700;
+    text-transform: uppercase;
 }
 
 .rarity-badge {
-    font-size: 3rem;
-    font-weight: 700;
-    padding: 1rem 2rem;
-    border-radius: 15px;
-    text-transform: uppercase;
+    font-size: 3.4rem;
+    padding: 0.7rem 2.2rem;
+    border-radius: 6px;
     letter-spacing: 0.2em;
+    padding-left: calc(2.2rem + 0.2em);
     animation: badge-appear 0.5s ease;
     box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
 }
 
 @keyframes badge-appear {
-    0% {
-        opacity: 0;
-        transform: scale(0.5) rotateY(90deg);
-    }
-    100% {
-        opacity: 1;
-        transform: scale(1) rotateY(0);
-    }
+    0% { opacity: 0; transform: scale(0.5) rotateY(90deg); }
+    100% { opacity: 1; transform: scale(1) rotateY(0); }
+}
+
+.rarity-badge.ssr,
+.rarity-badge-sm.ssr {
+    background: linear-gradient(180deg, #f0481f 0%, var(--color-ssr) 55%, var(--color-red-dark) 100%);
+    color: var(--color-white);
 }
 
 .rarity-badge.ssr {
-    background: linear-gradient(135deg, var(--color-ssr) 0%, #c40233 100%);
-    color: white;
     animation: badge-appear 0.5s ease, ssr-glow 1s infinite alternate;
 }
 
 @keyframes ssr-glow {
-    0% { box-shadow: 0 10px 40px rgba(255, 71, 87, 0.5), 0 0 60px rgba(255, 71, 87, 0.8); }
-    100% { box-shadow: 0 10px 40px rgba(255, 71, 87, 0.8), 0 0 80px rgba(255, 71, 87, 1); }
+    0% { box-shadow: 0 10px 40px rgba(228, 56, 16, 0.5), 0 0 50px rgba(228, 56, 16, 0.6); }
+    100% { box-shadow: 0 10px 40px rgba(228, 56, 16, 0.8), 0 0 90px rgba(228, 56, 16, 0.95); }
 }
 
-.rarity-badge.sr {
-    background: linear-gradient(135deg, var(--color-sr) 0%, #ff7f00 100%);
-    color: white;
+.rarity-badge.sr,
+.rarity-badge-sm.sr {
+    background: var(--color-sr);
+    color: #1a1717;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5), 0 0 40px rgba(248, 248, 248, 0.35);
 }
 
-.rarity-badge.r {
-    background: linear-gradient(135deg, var(--color-r) 0%, #341f97 100%);
-    color: white;
+.rarity-badge.r,
+.rarity-badge-sm.r {
+    background: var(--color-r);
+    color: #1a1717;
 }
 
-.rarity-badge.n2 {
-    background: linear-gradient(135deg, var(--color-n2) 0%, #0abde3 100%);
-    color: white;
+.rarity-badge.n2,
+.rarity-badge-sm.n2 {
+    background: var(--color-n2);
+    color: #1a1717;
 }
 
-.rarity-badge.n {
-    background: linear-gradient(135deg, var(--color-n) 0%, #718093 100%);
-    color: white;
+.rarity-badge.n,
+.rarity-badge-sm.n {
+    background: var(--color-n);
+    color: var(--color-white);
 }
 
 .amount-display {
@@ -282,22 +452,18 @@ header {
 }
 
 .amount-value {
+    font-family: var(--font-display);
     font-size: 4rem;
     font-weight: 700;
-    color: var(--color-gold);
-    text-shadow: 0 0 30px rgba(212, 175, 55, 0.6);
+    color: var(--color-white);
+    text-shadow: 0 0 30px rgba(248, 248, 248, 0.25);
     animation: amount-appear 0.5s ease 0.3s backwards;
+    display: inline-block;
 }
 
 @keyframes amount-appear {
-    0% {
-        opacity: 0;
-        transform: translateY(20px);
-    }
-    100% {
-        opacity: 1;
-        transform: translateY(0);
-    }
+    0% { opacity: 0; transform: translateY(20px); }
+    100% { opacity: 1; transform: translateY(0); }
 }
 
 .particles {
@@ -307,6 +473,7 @@ header {
     width: 100%;
     height: 100%;
     pointer-events: none;
+    overflow: visible;
 }
 
 .particle {
@@ -317,57 +484,218 @@ header {
     animation: particle-rise 2s ease-out forwards;
 }
 
-@keyframes particle-rise {
-    0% {
-        opacity: 1;
-        transform: translateY(0) scale(1);
-    }
-    100% {
-        opacity: 0;
-        transform: translateY(-200px) scale(0);
-    }
+/* ロゴのトランプ記号をモチーフにした菱形パーティクル */
+.particle.diamond {
+    border-radius: 0;
+    transform: rotate(45deg);
 }
 
+@keyframes particle-rise {
+    0% { opacity: 1; transform: translateY(0) scale(1); }
+    100% { opacity: 0; transform: translateY(-200px) scale(0); }
+}
+
+/* ---------- 結果（複数回） ---------- */
+#multi-result-state {
+    position: relative;
+    gap: 1.1rem;
+}
+
+.multi-head {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    padding-bottom: 0.8rem;
+    border-bottom: 1px solid var(--color-line);
+}
+
+.multi-title {
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    font-size: 1.1rem;
+}
+
+.multi-best {
+    font-family: var(--font-display);
+    letter-spacing: 0.2em;
+    color: var(--color-text-dark);
+    font-size: 0.85rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.7rem;
+}
+
+.rarity-badge-sm {
+    font-size: 1.1rem;
+    padding: 0.3rem 0.9rem;
+    border-radius: 4px;
+    letter-spacing: 0.15em;
+}
+
+.rarity-badge-sm.ssr {
+    animation: ssr-glow 1s infinite alternate;
+}
+
+.result-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 0.7rem;
+    width: 100%;
+    position: relative;
+    z-index: 1;
+}
+
+.result-card {
+    background: rgba(18, 16, 16, 0.7);
+    border: 1px solid var(--color-line);
+    border-radius: 6px;
+    padding: 0.7rem 0.3rem 0.8rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    min-width: 0;
+    opacity: 0;
+    transform: translateY(14px) scale(0.92) rotateX(40deg);
+    transition: opacity 0.3s ease, transform 0.35s cubic-bezier(0.2, 0.9, 0.3, 1.3), box-shadow 0.4s ease, border-color 0.4s ease;
+}
+
+.result-card.shown {
+    opacity: 1;
+    transform: none;
+}
+
+.result-card .rarity-badge-sm {
+    font-size: 1rem;
+    padding: 0.25rem 0.7rem;
+}
+
+.card-amount {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 1.35rem;
+    letter-spacing: 0.01em;
+    white-space: nowrap;
+}
+
+.card-amount small {
+    display: block;
+    text-align: center;
+    font-size: 0.7rem;
+    color: var(--color-text-dark);
+    letter-spacing: 0.08em;
+    margin-top: 0.1rem;
+}
+
+.result-card.tier-ssr { border-color: rgba(228, 56, 16, 0.7); }
+.result-card.tier-sr  { border-color: rgba(248, 248, 248, 0.5); }
+
+/* ベストレアリティのハイライト */
+.result-card.best {
+    background: linear-gradient(180deg, rgba(56, 52, 52, 0.95) 0%, rgba(28, 25, 25, 0.95) 100%);
+    border-color: var(--color-white);
+    box-shadow: 0 0 0 2px var(--color-red), 0 0 26px rgba(228, 56, 16, 0.55);
+    transform: translateY(-3px) scale(1.04);
+    z-index: 2;
+}
+
+.result-card.best.tier-ssr {
+    animation: card-best-ssr 1s ease-in-out infinite alternate;
+}
+
+@keyframes card-best-ssr {
+    from { box-shadow: 0 0 0 2px var(--color-red), 0 0 20px rgba(228, 56, 16, 0.5); }
+    to { box-shadow: 0 0 0 2px var(--color-red), 0 0 46px rgba(228, 56, 16, 0.95); }
+}
+
+.multi-total {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 1rem;
+    padding: 0.9rem 1.2rem;
+    border-top: 1px solid var(--color-line);
+    border-bottom: 1px solid var(--color-line);
+    background: rgba(18, 16, 16, 0.45);
+    opacity: 0;
+    transition: opacity 0.4s ease;
+}
+
+.multi-total.shown {
+    opacity: 1;
+}
+
+.multi-total-label {
+    letter-spacing: 0.2em;
+    color: var(--color-text-dark);
+    font-size: 0.95rem;
+}
+
+.multi-total-value {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 2.2rem;
+    color: var(--color-white);
+}
+
+.multi-particles {
+    z-index: 0;
+}
+
+/* ---------- フッター ---------- */
 footer {
     display: flex;
     justify-content: space-between;
     align-items: center;
     width: 100%;
-    max-width: 600px;
+    max-width: 760px;
     gap: 1rem;
 }
 
 .mute-button {
-    font-size: 1.5rem;
-    width: 50px;
-    height: 50px;
-    background: rgba(255, 255, 255, 0.1);
+    font-size: 1.4rem;
+    width: 52px;
+    height: 52px;
+    background: rgba(248, 248, 248, 0.06);
     color: var(--color-text);
-    border: 1px solid rgba(255, 255, 255, 0.3);
+    border: 1px solid var(--color-line);
     border-radius: 50%;
     cursor: pointer;
-    transition: all 0.3s ease;
+    transition: all 0.2s ease;
     display: flex;
     justify-content: center;
     align-items: center;
 }
 
 .mute-button:hover {
-    background: rgba(255, 255, 255, 0.2);
-    border-color: rgba(255, 255, 255, 0.5);
+    background: rgba(248, 248, 248, 0.14);
+    border-color: rgba(248, 248, 248, 0.5);
 }
 
 .mute-button.muted .mute-icon::after {
     content: '🔇';
 }
 
+.mute-button.muted .mute-icon {
+    font-size: 0;
+}
+
+.mute-button.muted .mute-icon::after {
+    font-size: 1.4rem;
+}
+
 .rarity-info {
     flex: 1;
     text-align: right;
+    position: relative;
 }
 
 .rarity-info details {
     display: inline-block;
+    text-align: left;
 }
 
 .rarity-info summary {
@@ -376,6 +704,8 @@ footer {
     color: var(--color-text-dark);
     user-select: none;
     list-style: none;
+    letter-spacing: 0.08em;
+    padding: 0.7rem 0;
 }
 
 .rarity-info summary::-webkit-details-marker {
@@ -384,121 +714,133 @@ footer {
 
 .rarity-info summary::before {
     content: '▶ ';
+    color: var(--color-red);
 }
 
 .rarity-info details[open] summary::before {
     content: '▼ ';
 }
 
+/* 一覧は上方向に開き、レイアウトを押し下げない */
 .rarity-info ul {
     list-style: none;
-    margin-top: 0.5rem;
-    padding: 1rem;
-    background: rgba(0, 0, 0, 0.5);
-    border-radius: 10px;
-    border: 1px solid rgba(255, 255, 255, 0.2);
+    position: absolute;
+    right: 0;
+    bottom: 100%;
+    min-width: 220px;
+    margin-bottom: 0.3rem;
+    padding: 0.8rem 1rem;
+    background: rgba(18, 16, 16, 0.96);
+    border-radius: 6px;
+    border: 1px solid var(--color-line);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+    z-index: 10;
 }
 
 .rarity-info li {
     display: flex;
     justify-content: space-between;
     align-items: center;
+    gap: 1rem;
     padding: 0.3rem 0;
-    font-size: 0.9rem;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 0.95rem;
 }
 
 .rarity-label {
     display: inline-block;
+    min-width: 3.4rem;
+    text-align: center;
     padding: 0.2rem 0.6rem;
-    border-radius: 5px;
+    border-radius: 4px;
     font-weight: 700;
     font-size: 0.8rem;
     text-transform: uppercase;
     letter-spacing: 0.1em;
 }
 
-.rarity-label.ssr {
-    background: var(--color-ssr);
-    color: white;
+.rarity-label.ssr { background: var(--color-ssr); color: var(--color-white); }
+.rarity-label.sr  { background: var(--color-sr); color: #1a1717; }
+.rarity-label.r   { background: var(--color-r); color: #1a1717; }
+.rarity-label.n2  { background: var(--color-n2); color: #1a1717; }
+.rarity-label.n   { background: var(--color-n); color: var(--color-white); }
+
+/* ---------- レスポンシブ ---------- */
+/* 横長タブレット・低い画面（例: 1280x800）でも1画面に収める */
+@media (min-width: 900px) and (max-height: 860px) {
+    .container { padding-top: 1rem; gap: 0.8rem; }
+    .gacha-area { min-height: 470px; padding: 1.3rem 2rem 1.5rem; }
+    .state { gap: 1rem; }
+    .chip { width: 160px; height: 160px; }
+    .chip-spin { width: 200px; height: 200px; }
+    .price-value { font-size: 2.1rem; }
+    .draw-button { min-height: 56px; padding: 0.85rem 3rem; }
 }
 
-.rarity-label.sr {
-    background: var(--color-sr);
-    color: white;
-}
-
-.rarity-label.r {
-    background: var(--color-r);
-    color: white;
-}
-
-.rarity-label.n2 {
-    background: var(--color-n2);
-    color: white;
-}
-
-.rarity-label.n {
-    background: var(--color-n);
-    color: white;
+/* 縦長タブレット（例: 820x1180）は余白を活かして大きく */
+@media (min-height: 1000px) and (min-width: 700px) {
+    .container { gap: 1.6rem; }
+    .gacha-area { min-height: 640px; }
+    .chip { width: 230px; height: 230px; }
+    .chip-spin { width: 280px; height: 280px; }
+    .state { gap: 1.7rem; }
 }
 
 @media (max-width: 768px) {
     .container {
-        padding: 1rem;
+        padding: 1rem 1rem 0.8rem;
     }
 
     .gacha-area {
-        min-height: 400px;
-        padding: 2rem 1rem;
+        min-height: 440px;
+        padding: 1.5rem 1rem 1.6rem;
     }
 
-    .price-value {
-        font-size: 2rem;
-    }
-
-    .draw-button {
-        font-size: 1.2rem;
-        padding: 1rem 2rem;
-    }
-
-    .capsule-container {
-        width: 150px;
-        height: 250px;
-    }
-
-    .capsule {
-        width: 120px;
+    .chip {
+        width: 160px;
         height: 160px;
     }
 
-    .capsule-top,
-    .capsule-bottom {
-        width: 120px;
-        height: 80px;
+    .chip-spin {
+        width: 190px;
+        height: 190px;
     }
 
-    .capsule-top {
-        border-radius: 60px 60px 0 0;
-    }
+    .price-value { font-size: 2rem; }
 
-    .capsule-bottom {
-        border-radius: 0 0 60px 60px;
+    .draw-button {
+        font-size: 1.2rem;
+        padding: 1rem 2.2rem;
     }
 
     .rarity-badge {
-        font-size: 2rem;
-        padding: 0.8rem 1.5rem;
+        font-size: 2.2rem;
+        padding: 0.6rem 1.5rem 0.6rem calc(1.5rem + 0.2em);
     }
 
-    .amount-value {
-        font-size: 2.5rem;
+    .amount-value { font-size: 2.8rem; }
+
+    .result-grid {
+        gap: 0.5rem;
     }
 
-    footer {
-        flex-direction: column;
-    }
+    .card-amount { font-size: 1.1rem; }
+    .result-card .rarity-badge-sm { font-size: 0.85rem; padding: 0.2rem 0.5rem; }
+    .multi-total-value { font-size: 1.8rem; }
+}
 
-    .rarity-info {
-        text-align: center;
-    }
+@media (max-width: 520px) {
+    .result-grid { grid-template-columns: repeat(2, 1fr); }
+    .count-num { font-size: 1.6rem; }
+    .multi-head { flex-direction: column; align-items: flex-start; gap: 0.5rem; }
+    footer { flex-direction: column; }
+    .rarity-info { text-align: center; }
+    .rarity-info ul { right: 50%; transform: translateX(50%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .chip-idle .chip-inner,
+    .chip-spin .chip-inner,
+    .chip-spin::after { animation-duration: 3s; }
 }
