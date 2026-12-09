@@ -9,9 +9,31 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Shippori+Mincho:wght@500;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="style.css?v=20261209c">
 </head>
 <body>
+    <script>
+    /* テーマの先行適用: 後続のscript.js（古いキャッシュ等）が途中で失敗しても、お正月テーマが確実に当たるようにする */
+    (function () {
+        try {
+            var p = new URLSearchParams(location.search).get('theme');
+            var t = p !== null ? p.toLowerCase() : null;
+            if (t === null) { try { t = localStorage.getItem('gacha_theme'); } catch (e) {} }
+            if (t === 'newyear') {
+                document.body.classList.add('theme-newyear');
+                var sync = function () {
+                    var btn = document.getElementById('theme-toggle');
+                    if (btn && btn.getAttribute('aria-pressed') !== 'true') {
+                        btn.textContent = '通常';
+                        btn.setAttribute('aria-pressed', 'true');
+                        btn.title = '通常デザインに戻す';
+                    }
+                };
+                if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', sync); else sync();
+            }
+        } catch (e) {}
+    })();
+    </script>
     <div class="container">
         <header>
             <p class="ny-banner" aria-hidden="true">謹賀新年<span class="ny-year">2027</span></p>
@@ -119,6 +141,6 @@
         </footer>
     </div>
 
-    <script src="script.js"></script>
+    <script src="script.js?v=20261209c"></script>
 </body>
 </html>
