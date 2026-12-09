@@ -286,27 +286,6 @@ header {
 }
 
 /* ---------- 価格・ボタン ---------- */
-.price-display {
-    display: flex;
-    align-items: baseline;
-    justify-content: center;
-    gap: 1rem;
-}
-
-.price-label {
-    font-size: 0.95rem;
-    color: var(--color-text-dark);
-    letter-spacing: 0.1em;
-}
-
-.price-value {
-    font-family: var(--font-display);
-    font-size: 2.4rem;
-    font-weight: 700;
-    color: var(--color-white);
-    letter-spacing: 0.02em;
-}
-
 .draw-button {
     font-size: 1.3rem;
     font-weight: 700;
@@ -850,8 +829,7 @@ footer {
     .state { gap: 1rem; }
     .chip { width: 160px; height: 160px; }
     .chip-spin { width: 200px; height: 200px; }
-    .price-value { font-size: 2.1rem; }
-    .draw-button { min-height: 56px; padding: 0.85rem 3rem; }
+        .draw-button { min-height: 56px; padding: 0.85rem 3rem; }
 }
 
 /* 縦長タブレット（例: 820x1180）は余白を活かして大きく */
@@ -883,9 +861,7 @@ footer {
         height: 190px;
     }
 
-    .price-value { font-size: 2rem; }
-
-    .draw-button {
+        .draw-button {
         font-size: 1.2rem;
         padding: 1rem 2.2rem;
     }
@@ -1060,11 +1036,7 @@ body.theme-newyear .gacha-area::before {
 
 body.theme-newyear .logo-sub,
 body.theme-newyear .count-range,
-body.theme-newyear .price-label {
-    color: #d8c79a;
-}
-
-body.theme-newyear .suits .red { color: var(--ny-crimson); }
+body.theme-newyear body.theme-newyear .suits .red { color: var(--ny-crimson); }
 
 /* ボタン: 朱赤に金の縁 */
 body.theme-newyear .draw-button {
@@ -1087,7 +1059,6 @@ body.theme-newyear .count-step {
 }
 
 /* 金額を金に */
-body.theme-newyear .price-value,
 body.theme-newyear .multi-total-value,
 body.theme-newyear .amount-value {
     background: linear-gradient(180deg, #fbf0c4 0%, #e2c25c 45%, #b8902a 100%);
