@@ -8,12 +8,13 @@
     <link rel="icon" type="image/png" href="assets/symbol_logo_color.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Shippori+Mincho:wght@500;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
     <div class="container">
         <header>
+            <p class="ny-banner" aria-hidden="true">謹賀新年<span class="ny-year">2027</span></p>
             <h1 class="logo-title">
                 <img class="logo-type" src="assets/logo_type_white.png" alt="YORIMICHI">
                 <span class="logo-sub">POKER ROOM <i></i> GACHA</span>
@@ -33,19 +34,17 @@
                     </div>
                 </div>
 
-                <div class="count-select" role="radiogroup" aria-label="ガチャ回数">
-                    <button type="button" class="count-option" role="radio" aria-checked="true" data-count="1">
-                        <span class="count-num">1<small>回</small></span>
-                        <span class="count-price"></span>
-                    </button>
-                    <button type="button" class="count-option" role="radio" aria-checked="false" data-count="5">
-                        <span class="count-num">5<small>回</small></span>
-                        <span class="count-price"></span>
-                    </button>
-                    <button type="button" class="count-option" role="radio" aria-checked="false" data-count="10">
-                        <span class="count-num">10<small>回</small></span>
-                        <span class="count-price"></span>
-                    </button>
+                <div class="count-picker">
+                    <span class="count-picker-label" id="count-label">回数</span>
+                    <div class="count-stepper">
+                        <button type="button" id="count-minus" class="count-step" aria-label="回数を減らす">−</button>
+                        <div class="count-input-wrap">
+                            <input type="text" id="count-input" class="count-input" inputmode="numeric" pattern="[0-9]*" maxlength="3" autocomplete="off" value="1" aria-labelledby="count-label" aria-describedby="count-range">
+                            <span class="count-unit">回</span>
+                        </div>
+                        <button type="button" id="count-plus" class="count-step" aria-label="回数を増やす">＋</button>
+                    </div>
+                    <span class="count-range" id="count-range">1〜100回</span>
                 </div>
 
                 <div class="price-display">
@@ -95,10 +94,20 @@
             </div>
         </main>
 
+        <div class="ny-decor" aria-hidden="true">
+            <span class="ny-corner ny-tl"></span>
+            <span class="ny-corner ny-tr"></span>
+            <span class="ny-corner ny-bl"></span>
+            <span class="ny-corner ny-br"></span>
+        </div>
+
         <footer>
-            <button id="mute-button" class="mute-button" aria-label="サウンド切り替え">
-                <span class="mute-icon">🔊</span>
-            </button>
+            <div class="footer-controls">
+                <button id="mute-button" class="mute-button" aria-label="サウンド切り替え">
+                    <span class="mute-icon">🔊</span>
+                </button>
+                <button id="theme-toggle" class="theme-toggle" type="button" aria-pressed="false" title="お正月デザインに切り替え">お正月</button>
+            </div>
             <div class="rarity-info">
                 <details>
                     <summary>レアリティ一覧</summary>
