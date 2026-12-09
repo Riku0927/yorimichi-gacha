@@ -521,10 +521,13 @@ function storeTheme(theme) {
 function applyTheme(theme) {
     const on = theme === THEME_NEWYEAR;
     document.body.classList.toggle('theme-newyear', on);
-    themeToggle.setAttribute('aria-pressed', String(on));
-    themeToggle.textContent = on ? '通常' : 'お正月';
-    themeToggle.title = on ? '通常デザインに戻す' : 'お正月デザインに切り替え';
-    document.querySelector('meta[name="theme-color"]').setAttribute('content', on ? '#1a0f0d' : '#121010');
+    if (themeToggle) {
+        themeToggle.setAttribute('aria-pressed', String(on));
+        themeToggle.textContent = on ? '通常' : 'お正月';
+        themeToggle.title = on ? '通常デザインに戻す' : 'お正月デザインに切り替え';
+    }
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute('content', on ? '#1a0f0d' : '#121010');
 
     const url = new URL(window.location.href);
     if (on) {
@@ -539,14 +542,16 @@ function applyTheme(theme) {
     const param = new URLSearchParams(window.location.search).get('theme');
     let theme = null;
     if (param !== null) {
+        // URLパラメータが最優先。指定されたテーマを保存する
         theme = param.toLowerCase() === THEME_NEWYEAR ? THEME_NEWYEAR : null;
+        storeTheme(theme);
     } else {
         theme = readStoredTheme();
     }
     applyTheme(theme);
 })();
 
-themeToggle.addEventListener('click', () => {
+if (themeToggle) themeToggle.addEventListener('click', () => {
     const next = isNewYearTheme() ? null : THEME_NEWYEAR;
     applyTheme(next);
     storeTheme(next);
