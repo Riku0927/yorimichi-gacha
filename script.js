@@ -36,7 +36,6 @@ const amountValue = document.querySelector('.amount-value');
 const particles = document.querySelector('.particles');
 const spinChip = document.getElementById('spin-chip');
 const animLabel = document.getElementById('anim-label');
-const totalPriceEl = document.getElementById('total-price');
 const countInput = document.getElementById('count-input');
 const countMinus = document.getElementById('count-minus');
 const countPlus = document.getElementById('count-plus');
@@ -229,7 +228,6 @@ function parseCount(raw) {
 }
 
 function updatePriceAndButton() {
-    totalPriceEl.textContent = formatAmount(GACHA_CONFIG.price * selectedCount);
     drawButton.textContent = selectedCount === 1 ? 'ガチャを引く' : `${selectedCount}回ガチャを引く`;
     countMinus.disabled = selectedCount <= COUNT_MIN;
     countPlus.disabled = selectedCount >= COUNT_MAX;
